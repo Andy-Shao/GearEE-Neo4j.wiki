@@ -2,8 +2,7 @@
 This is an example, how you quick can do it.
 
 ## Firstly, your domain class
-The domain class just need which is a pojo class. Your domain class should be a java bean class. For others is 
-not the necessary.
+The domain class just need which is a pojo class. Your domain class should be a <span style="color:bule;">java bean</span> class. For others is not the necessary.
 ``` java
 @Data
 public class ApiKey {
