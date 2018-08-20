@@ -17,6 +17,7 @@ public class Api extends ApiKey{
 }
 ```
 ## Then, your dao class
+Similar with Mybatis. Simple & easy to use.
 ``` java
 @Neo4jDao
 public interface ApiDao {
