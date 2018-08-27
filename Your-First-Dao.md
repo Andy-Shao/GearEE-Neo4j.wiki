@@ -22,14 +22,16 @@ Similar with Mybatis. Simple & easy to use.
 @Neo4jDao
 public interface ApiDao {
   @Match(sql = "MATCH (n: Api {systemAlias: #{pk.systemAlias}, apiName: #{pk.apiName}}) RETURN n")
-  Optional<Api> findByPk(@Param("pk") ApiKey apiKey);
+  CompletionStage<Optional<Api>> findByPk(@Param("pk") ApiKey apiKey, @Param("tx") Transaction tx);
 
   @Create(sql = "CREATE (n:Api) SET n.systemAlias = #{api.systemAlias}, n.apiName = #{api.apiName} RETURN n")
-  Optional<Api> save(@Param("api) Api api);
+  CompletionStage<Optional<Api>> save(@Param("api) Api api, @Param("tx") Transaction tx);
 
-  default Optional<Api> trySaveOrFind(Api api) {
-    Optional<Api> inDb = findByPk(api);
-    return inDb.isPresent() ? inDb : save(api);
+  default Optional<Api> trySaveOrFind(Api api, Transaction tx) {
+    return findByPk(api, tx).thenComposeAsync(op -> {
+      if(op.isPresent()) return op;
+      return save(api, tx);
+    });
   }
 }
 ```
