@@ -35,3 +35,6 @@ public interface ApiDao {
   }
 }
 ```
+* java.util.concurrent.CompletionStage is a interface ,which is a new api in JDK 8, supports async processor.
+* org.neo4j.driver.v1.Transaction must be include in method parameter. the sequence of parameter is not important.
+* All return type of interface method must be CompletionStage.
