@@ -33,7 +33,7 @@ public interface ApiDao {
   @Match(sql = "MATCH (n:Api {systemAlias:$sys}) RETURN n")
   CompletionStage<List<Api>> findSameSystem(@Param("sys")String systemAlias, @Param("tx")Transaction tx);
 
-  default Optional<Api> trySaveOrFind(Api api, Transaction tx) {
+  default CompletionStage<Optional<Api>> trySaveOrFind(Api api, Transaction tx) {
     return findByPk(api, tx).thenComposeAsync(op -> {
       if(op.isPresent()) return op;
       return save(api, tx);
