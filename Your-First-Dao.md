@@ -27,6 +27,12 @@ public interface ApiDao {
   @Create(sql = "CREATE (n:Api) SET n.systemAlias = #{api.systemAlias}, n.apiName = #{api.apiName} RETURN n")
   CompletionStage<Optional<Api>> save(@Param("api) Api api, @Param("tx") Transaction tx);
 
+  @Match(sql = "MATCH (n:Api {systemAlias:$pk.systemAlias, apiName:$pk.apiName}) DETACH DELETE n")
+  CompletionStage<Void> removeByPk(@Param("pk") ApiKey apiKey, @Param("tx") Transaction tx);
+  
+  @Match(sql = "MATCH (n:Api {systemAlias:$sys}) RETURN n")
+  CompletionStage<List<Api>> findSameSystem(@Param("sys")String systemAlias, @Param("tx")Transaction tx);
+
   default Optional<Api> trySaveOrFind(Api api, Transaction tx) {
     return findByPk(api, tx).thenComposeAsync(op -> {
       if(op.isPresent()) return op;
