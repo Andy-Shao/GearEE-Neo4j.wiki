@@ -5,11 +5,19 @@
 # Config Demo
 ```java
 @Configuration
-@EnableNeo4jDao(packageClasses = ApiDao.class)
-public class Neo4jConfiguration {
-  @Bean
-  public class AuthToken neo4jAuthToken(){
-    return AuthTokens.basic("your.username", "your.password");
+public class Neo4jConf extends DefaultNeo4jConf {
+  @Override
+  protected Neo4jPros neo4jPros() {
+    return Neo4jPros.builder()
+      .authToken(AuthTokenInfo.Builder()
+        .passowrd("1303595")
+        .builder())
+      .build();
+  }
+
+  @Override
+  protected List<Package> scannerPackages() {
+    return Arrays.asList(ApiDao.class.getPackage());
   }
 }
 ```
